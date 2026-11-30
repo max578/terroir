@@ -43,6 +43,7 @@ Suggests:
     withr
 Config/testthat/edition: 3
 VignetteBuilder: knitr
+Additional_repositories: https://aagi-aus.r-universe.dev
 Remotes:
     AAGI-AUS/nert,
     AAGI-AUS/ocular@3317d806806185d1cf509515212d4f2c9cb16e80
