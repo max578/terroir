@@ -25,14 +25,6 @@
                   paste("ISRIC SoilGrids point profile (global, no key):",
                         "texture, carbon, pH, bulk density, CEC, nitrogen and",
                         "the water limits LL15/DUL/SAT, by depth layer"))
-  # ocular retrieves global Sentinel-2 / Landsat imagery, but its bounding box
-  # is built in UTM, so it is defined only on the UTM latitude band -- refuse a
-  # polar point here rather than let the upstream abort (IOP / FX-6).
-  register_source("ocular", .adapter_ocular, "ocular", TRUE,
-                  paste("Sentinel-2 / Landsat spectral-index series over a",
-                        "500 m window (Microsoft Planetary Computer STAC) via",
-                        "ocular (AAGI-AUS); cloud-masked, no key"),
-                  extent = c(-180, -80, 180, 84))
   register_source("worldclim", .adapter_worldclim, "geodata", TRUE,
                   paste("WorldClim 2.1 bioclimatic variables bio_1 to bio_19",
                         "(1970-2000), 30 arc-seconds; non-commercial licence"),

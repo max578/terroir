@@ -300,11 +300,11 @@ knitr::kable(
 
 ```{r sources-table, echo = FALSE}
 sources_table <- data.table::data.table(
-  id = c("nasapower", "silo", "abares", "modis", "stac", "nert", "ocular",
+  id = c("nasapower", "silo", "abares", "modis", "stac", "nert",
          "isric", "worldclim", "elevation", "soilgrids", "chirps"),
   upstream = c(
     "nasapower", "weatherOz", "read.abares", "MODISTools", "rsi",
-    "nert (AAGI-AUS)", "ocular (AAGI-AUS)", "apsimx", "geodata", "geodata",
+    "nert (AAGI-AUS)", "apsimx", "geodata", "geodata",
     "geodata", "chirps"
   ),
   domain = c(
@@ -316,10 +316,6 @@ sources_table <- data.table::data.table(
     paste0(
       "TERN soil, soil-moisture, AET, canopy height, phenology ",
       "(Australia; free key)"
-    ),
-    paste0(
-      "Sentinel-2 / Landsat spectral-index series over a 500 m window ",
-      "(Planetary Computer; cloud-masked, no key)"
     ),
     "SoilGrids soil profile by depth layer (global, no key)",
     "WorldClim 2.1 bioclimatic variables bio_1 to bio_19 (global, no key)",
@@ -333,12 +329,6 @@ knitr::kable(
   caption = "The registered sources and what each covers."
 )
 ```
-
-The `ocular` source takes its index name from `variables[1]` (default
-`"NDVI"`) and its sensor from `variables[2]` (`"auto"`, `"sentinel-2"`,
-`"landsat-8"` or `"landsat-5"`; `"auto"` by default). Pixel cloud masking is
-on and cannot be switched off: a date whose window is entirely cloud is
-dropped from the series rather than returned as a spurious near-zero index.
 
 `worldclim`, `elevation`, `soilgrids` and `chirps` answer many requests in
 one upstream call when `collect_points()` is given a batch, so a set of
@@ -391,13 +381,11 @@ The five CORE-source fixtures shipped with this vignette (`nasapower`,
 answer exactly the point, date range and variables recorded in the fixture
 manifest, and read nothing live, so the temperature and precipitation
 figures above describe that one recorded January rather than current
-conditions. `nert` and `ocular` ship no offline fixture in this package, so
-neither their live retrieval nor `ocular`'s cloud masking is exercised
-here; `NEWS.md` documents both in full. `silo`, `abares` and `nert` refuse a
-point outside Australia's bounding box, and `ocular` refuses outside its
-UTM-defined latitude band, because its window is built in UTM and is
-undefined further poleward -- neither restriction is exercised in this
-vignette, whose one worked point sits well inside every source's coverage.
+conditions. `nert` ships no offline fixture in this package, so its live retrieval is
+not exercised here; `NEWS.md` documents it in full. `silo`, `abares` and
+`nert` refuse a point outside Australia's bounding box; that restriction is
+not exercised in this vignette, whose one worked point sits well inside
+every source's coverage.
 Coordinate coarsening rounds to a fixed number of decimal degrees or snaps
 to a grid; it is not a true geodesic buffer, so the ground distance a
 coarsened point actually moves varies with latitude rather than being a
@@ -417,9 +405,7 @@ vignette does not exercise, such as passing an explicit `retrieved_at` for
 a reproducible live run. `terroir_external_facts()` and
 `terroir_fact_status()` document exactly which external-authority facts
 this package asserts and which of them have been checked against their own
-catalogue, family by family. `NEWS.md` describes the newest source,
-`ocular`, and the cloud-masking behaviour this vignette's offline fixtures
-do not exercise, in full.
+catalogue, family by family. `NEWS.md` lists the changes in each release.
 
 ## Reproduce
 

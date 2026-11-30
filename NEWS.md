@@ -5,6 +5,7 @@
   badges.
 * CI runs lintr (report-only) and test coverage.
 * `citation("terroir")` reports the installed version.
+* **Removed: the ocular source.** The ocular package is not available from a repository CRAN can reach, and the adapter patched ocular's namespace, which CRAN does not allow. `source = "ocular"` is no longer registered.
 
 # terroir 0.4.0
 

@@ -18,6 +18,6 @@ test_that("loading the package again leaves the registry unchanged", {
   terroir:::.onLoad(NULL, "terroir")
   expect_identical(list_sources(), before)
   expect_true(all(c("nasapower", "silo", "abares", "modis", "stac", "nert",
-                    "isric", "ocular", "worldclim", "elevation", "soilgrids",
+                    "isric", "worldclim", "elevation", "soilgrids",
                     "chirps") %in% before$id))
 })
