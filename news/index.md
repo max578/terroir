@@ -7,6 +7,10 @@
   r-universe badges.
 - CI runs lintr (report-only) and test coverage.
 - `citation("terroir")` reports the installed version.
+- **Removed: the ocular source.** The ocular package is not available
+  from a repository CRAN can reach, and the adapter patched ocular’s
+  namespace, which CRAN does not allow. `source = "ocular"` is no longer
+  registered.
 
 ## terroir 0.4.0
 
@@ -26,7 +30,7 @@
   each series’ provenance.
 
 - `nert` collects many points and dates in one
-  [`nert::collect_tern_data()`](https://aagi-aus.github.io/nert/reference/collect_tern_data.html)
+  [`nert::collect_tern_data()`](https://docs.ropensci.org/nert/reference/collect_tern_data.html)
   call. `options(terroir.nert_by = "10 days")` sets the date step and
   `options(terroir.nert_args = list(...))` passes further arguments.
 

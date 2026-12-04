@@ -64,7 +64,7 @@ internals.
 
 src <- list_sources()
 nrow(src)
-#> [1] 12
+#> [1] 11
 ```
 
 | id        | package     | free |
@@ -76,7 +76,6 @@ nrow(src)
 | modis     | MODISTools  | TRUE |
 | nasapower | nasapower   | TRUE |
 | nert      | nert        | TRUE |
-| ocular    | ocular      | TRUE |
 | silo      | weatherOz   | TRUE |
 | soilgrids | geodata     | TRUE |
 | stac      | rsi         | TRUE |
@@ -367,7 +366,6 @@ total). {.table}
 | modis | MODISTools | MODIS NDVI/EVI |
 | stac | rsi | Sentinel-2 NDVI via Planetary Computer |
 | nert | nert (AAGI-AUS) | TERN soil, soil-moisture, AET, canopy height, phenology (Australia; free key) |
-| ocular | ocular (AAGI-AUS) | Sentinel-2 / Landsat spectral-index series over a 500 m window (Planetary Computer; cloud-masked, no key) |
 | isric | apsimx | SoilGrids soil profile by depth layer (global, no key) |
 | worldclim | geodata | WorldClim 2.1 bioclimatic variables bio_1 to bio_19 (global, no key) |
 | elevation | geodata | SRTM 90 m elevation and slope (non-commercial licence, no key) |
@@ -375,13 +373,6 @@ total). {.table}
 | chirps | chirps | CHIRPS 2.0 daily rainfall, 50 S to 50 N (public domain, no key) |
 
 The registered sources and what each covers. {.table}
-
-The `ocular` source takes its index name from `variables[1]` (default
-`"NDVI"`) and its sensor from `variables[2]` (`"auto"`, `"sentinel-2"`,
-`"landsat-8"` or `"landsat-5"`; `"auto"` by default). Pixel cloud
-masking is on and cannot be switched off: a date whose window is
-entirely cloud is dropped from the series rather than returned as a
-spurious near-zero index.
 
 `worldclim`, `elevation`, `soilgrids` and `chirps` answer many requests
 in one upstream call when
@@ -393,7 +384,7 @@ ORCHESTRA and lands as an adapter in a future release.
 
 ## Read
 
-12 sources are currently registered, all free by construction: the
+11 sources are currently registered, all free by construction: the
 free-only rule tested above refuses a paid adapter with an explicit
 error rather than letting one slip into the registry silently.
 
@@ -423,21 +414,18 @@ The five CORE-source fixtures shipped with this vignette (`nasapower`,
 they answer exactly the point, date range and variables recorded in the
 fixture manifest, and read nothing live, so the temperature and
 precipitation figures above describe that one recorded January rather
-than current conditions. `nert` and `ocular` ship no offline fixture in
-this package, so neither their live retrieval nor `ocular`’s cloud
-masking is exercised here; `NEWS.md` documents both in full. `silo`,
-`abares` and `nert` refuse a point outside Australia’s bounding box, and
-`ocular` refuses outside its UTM-defined latitude band, because its
-window is built in UTM and is undefined further poleward – neither
-restriction is exercised in this vignette, whose one worked point sits
-well inside every source’s coverage. Coordinate coarsening rounds to a
-fixed number of decimal degrees or snaps to a grid; it is not a true
-geodesic buffer, so the ground distance a coarsened point actually moves
-varies with latitude rather than being a constant one kilometre
-everywhere. Several of the external facts this package asserts remain
-unverified against their own authority – among them the SILO variable
-codes, the ABARES layer-name dictionary and the Sentinel-2 band mapping
-– and
+than current conditions. `nert` ships no offline fixture in this
+package, so its live retrieval is not exercised here; `NEWS.md`
+documents it in full. `silo`, `abares` and `nert` refuse a point outside
+Australia’s bounding box; that restriction is not exercised in this
+vignette, whose one worked point sits well inside every source’s
+coverage. Coordinate coarsening rounds to a fixed number of decimal
+degrees or snaps to a grid; it is not a true geodesic buffer, so the
+ground distance a coarsened point actually moves varies with latitude
+rather than being a constant one kilometre everywhere. Several of the
+external facts this package asserts remain unverified against their own
+authority – among them the SILO variable codes, the ABARES layer-name
+dictionary and the Sentinel-2 band mapping – and
 [`terroir_external_facts()`](https://max578.github.io/terroir/reference/terroir_external_facts.md)
 and
 [`terroir_fact_status()`](https://max578.github.io/terroir/reference/terroir_fact_status.md)
@@ -459,9 +447,7 @@ and
 [`terroir_fact_status()`](https://max578.github.io/terroir/reference/terroir_fact_status.md)
 document exactly which external-authority facts this package asserts and
 which of them have been checked against their own catalogue, family by
-family. `NEWS.md` describes the newest source, `ocular`, and the
-cloud-masking behaviour this vignette’s offline fixtures do not
-exercise, in full.
+family. `NEWS.md` lists the changes in each release.
 
 ## Reproduce
 
@@ -471,13 +457,13 @@ shipped offline fixtures or from the package’s own deterministic code.
 ``` r
 
 sessionInfo()
-#> R version 4.6.1 (2026-06-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -496,19 +482,19 @@ sessionInfo()
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] gtable_0.3.6        jsonlite_2.0.0      dplyr_1.2.1        
-#>  [4] compiler_4.6.1      tidyselect_1.2.1    jquerylib_0.1.4    
-#>  [7] systemfonts_1.3.2   scales_1.4.0        textshaping_1.0.5  
-#> [10] yaml_2.3.12         fastmap_1.2.0       ggplot2_4.0.3      
+#>  [4] compiler_4.6.2      tidyselect_1.2.1    jquerylib_0.1.4    
+#>  [7] systemfonts_1.3.4   scales_1.4.0        textshaping_1.1.0  
+#> [10] yaml_2.3.12         fastmap_1.2.0       ggplot2_4.0.4      
 #> [13] R6_2.6.1            labeling_0.4.3      generics_0.1.4     
 #> [16] knitr_1.52          tibble_3.3.1        desc_1.4.3         
 #> [19] bslib_0.12.0        pillar_1.11.1       RColorBrewer_1.1-3 
-#> [22] rlang_1.3.0         cachem_1.1.0        xfun_0.62          
-#> [25] fs_2.1.0            sass_0.4.10         S7_0.2.2           
-#> [28] otel_0.2.0          viridisLite_0.4.3   cli_3.6.6          
+#> [22] rlang_1.3.0         cachem_1.1.0        xfun_0.63          
+#> [25] fs_2.1.0            sass_0.5.0          S7_1.0.0           
+#> [28] otel_0.3.0          viridisLite_0.4.3   cli_3.6.6          
 #> [31] pkgdown_2.2.1       withr_3.0.3         magrittr_2.0.5     
-#> [34] digest_0.6.39       grid_4.6.1          lifecycle_1.0.5    
+#> [34] digest_0.6.39       grid_4.6.2          lifecycle_1.0.5    
 #> [37] vctrs_0.7.3         evaluate_1.0.5      glue_1.8.1         
 #> [40] data.table_1.18.6.1 farver_2.1.2        ragg_1.5.2         
-#> [43] rmarkdown_2.32      tools_4.6.1         pkgconfig_2.0.3    
+#> [43] rmarkdown_2.32      tools_4.6.2         pkgconfig_2.0.3    
 #> [46] htmltools_0.5.9
 ```

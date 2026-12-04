@@ -25,11 +25,10 @@ list_sources()
 #>  5:     modis  MODISTools   TRUE  FALSE
 #>  6: nasapower   nasapower   TRUE  FALSE
 #>  7:      nert        nert   TRUE   TRUE
-#>  8:    ocular      ocular   TRUE  FALSE
-#>  9:      silo   weatherOz   TRUE  FALSE
-#> 10: soilgrids     geodata   TRUE   TRUE
-#> 11:      stac         rsi   TRUE  FALSE
-#> 12: worldclim     geodata   TRUE   TRUE
+#>  8:      silo   weatherOz   TRUE  FALSE
+#>  9: soilgrids     geodata   TRUE   TRUE
+#> 10:      stac         rsi   TRUE  FALSE
+#> 11: worldclim     geodata   TRUE   TRUE
 #>                                                                                                                                            description
 #>                                                                                                                                                 <char>
 #>  1:                                                                                               Australian Gridded Farm Data (ABARES); point extract
@@ -39,9 +38,8 @@ list_sources()
 #>  5:                                                                                                     MODIS NDVI/EVI 16-day (ORNL DAAC); point pixel
 #>  6:                                                                                           Global daily climate + solar (NASA POWER); point, no key
 #>  7:                      TERN soil / soil-moisture (SMIPS) / AET / canopy / phenology (Australia) point extract via nert (AAGI-AUS); free TERN API key
-#>  8:     Sentinel-2 / Landsat spectral-index series over a 500 m window (Microsoft Planetary Computer STAC) via ocular (AAGI-AUS); cloud-masked, no key
-#>  9:                                                                                             SILO 5 km grid (Australia) point drill; free email key
-#> 10:                                                  SoilGrids 2.0 means at 30 arc-seconds, 0-60 cm in four depths; read from the cloud raster, no key
-#> 11:                                                                                                      Sentinel-2 NDVI via Planetary Computer; point
-#> 12:                                            WorldClim 2.1 bioclimatic variables bio_1 to bio_19 (1970-2000), 30 arc-seconds; non-commercial licence
+#>  8:                                                                                             SILO 5 km grid (Australia) point drill; free email key
+#>  9:                                                  SoilGrids 2.0 means at 30 arc-seconds, 0-60 cm in four depths; read from the cloud raster, no key
+#> 10:                                                                                                      Sentinel-2 NDVI via Planetary Computer; point
+#> 11:                                            WorldClim 2.1 bioclimatic variables bio_1 to bio_19 (1970-2000), 30 arc-seconds; non-commercial licence
 ```
