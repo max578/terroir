@@ -483,18 +483,18 @@ sessionInfo()
 #> loaded via a namespace (and not attached):
 #>  [1] gtable_0.3.6        jsonlite_2.0.0      dplyr_1.2.1        
 #>  [4] compiler_4.6.2      tidyselect_1.2.1    jquerylib_0.1.4    
-#>  [7] systemfonts_1.3.4   scales_1.4.0        textshaping_1.1.0  
-#> [10] yaml_2.3.12         fastmap_1.2.0       ggplot2_4.0.4      
+#>  [7] systemfonts_1.3.6   scales_1.4.0        textshaping_1.1.0  
+#> [10] yaml_2.3.12         fastmap_1.2.0       ggplot2_4.0.5      
 #> [13] R6_2.6.1            labeling_0.4.3      generics_0.1.4     
 #> [16] knitr_1.52          tibble_3.3.1        desc_1.4.3         
 #> [19] bslib_0.12.0        pillar_1.11.1       RColorBrewer_1.1-3 
 #> [22] rlang_1.3.0         cachem_1.1.0        xfun_0.63          
-#> [25] fs_2.1.0            sass_0.5.0          S7_1.0.0           
+#> [25] fs_2.1.0            sass_0.5.0          S7_1.0.1           
 #> [28] otel_0.3.0          viridisLite_0.4.3   cli_3.6.6          
 #> [31] pkgdown_2.2.1       withr_3.0.3         magrittr_2.0.5     
 #> [34] digest_0.6.39       grid_4.6.2          lifecycle_1.0.5    
-#> [37] vctrs_0.7.3         evaluate_1.0.5      glue_1.8.1         
-#> [40] data.table_1.18.6.1 farver_2.1.2        ragg_1.5.2         
+#> [37] vctrs_0.7.4         evaluate_1.0.5      glue_1.8.1         
+#> [40] data.table_1.18.6.1 farver_2.1.2        ragg_1.6.0         
 #> [43] rmarkdown_2.32      tools_4.6.2         pkgconfig_2.0.3    
 #> [46] htmltools_0.5.9
 ```
